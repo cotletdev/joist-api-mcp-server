@@ -81,6 +81,170 @@ Limits: one call runs up to 90 seconds, writes wait for your consent, payments a
 
 - [Joist MCP server on Cotlet.dev](https://cotlet.dev/integrations/joist-api-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=joist&utm_content=old-repo)
 
+## What you can ask your AI to do in Joist
+
+These are real jobs Joist users asked about. Cotlet lets ChatGPT, Claude or any MCP client do them in your own signed-in Joist account.
+
+### QuickBooks and your books
+
+#### Why are some of my Joist invoices missing in QuickBooks, and how do I get them in?
+
+Partly. Joist's QuickBooks Sync copies issued estimates and invoices to QuickBooks Online once a night, one way, and does not sync payments. With Cotlet, your agent compares your Joist invoices with QuickBooks, both signed in in your Cloud Browser, and lists the missing ones. Nothing is entered until you say yes.
+
+Ask your agent: "List Joist invoices from the last 30 days that are not in QuickBooks Online, with number, client and total. Enter nothing yet."
+
+As an API endpoint: Yes. Save the comparison as an endpoint in Cotlet and call it every week from n8n, Make or a script to catch missing invoices early.
+
+#### Does Joist work with QuickBooks Desktop or Enterprise, or only QuickBooks Online?
+
+Not on its own. Joist's QuickBooks Sync copies to QuickBooks Online only. QuickBooks Desktop is a program on your computer, so Cotlet's Cloud Browser cannot work in it. Your agent can read your Joist invoices into a spreadsheet that your bookkeeper imports into Desktop.
+
+Ask your agent: "Read my Joist invoices for last month and put them in one spreadsheet with number, client, date, subtotal, tax and total for my bookkeeper."
+
+#### Can I send my Joist estimates and invoices to my bookkeeper or Google Sheets automatically every month?
+
+Yes. Joist has no Zapier app and its own export is one CSV a month by hand. With Cotlet, your agent reads the month's estimates and invoices in your signed-in Joist account and adds them as rows to your Google Sheet. Nothing is added until you say yes.
+
+Ask your agent: "Add last month's Joist invoices and estimates to my Google Sheet, one row each with client, number, total and paid amount."
+
+As an API endpoint: Yes. Save the monthly read as an endpoint in Cotlet and call it on the first of each month from n8n, Make or Zapier to fill the sheet or email your bookkeeper.
+
+### Exports and imports
+
+#### How do I export all my Joist estimates and invoices with the line items, not only the monthly totals?
+
+Yes. Joist's own export is one CSV per month with totals, tax and dates but no line items. With Cotlet, your agent opens each estimate and invoice in your signed-in Joist account and saves every line item to one file you keep.
+
+Ask your agent: "Open every Joist invoice from this year and save one CSV with a row per line item: invoice number, client, item, quantity, price and total."
+
+As an API endpoint: Yes. Do the export once with your agent in Cotlet and save it as an endpoint, then call it from n8n, Make or a script when you need a fresh copy.
+
+#### How do I export my saved items (price list) from Joist?
+
+Yes. Joist's help centre shows no export for saved items. With Cotlet, your agent opens the Items page in your signed-in Joist account and saves each item with its name, description, price and unit as a CSV.
+
+Ask your agent: "Read all my saved items in Joist and give me one CSV with name, description, price and unit."
+
+#### How do I import my client list into Joist from Excel, Outlook or QuickBooks?
+
+Partly. Joist imports clients from a CSV file on the web, or from your phone's address book, on its own. With Cotlet, your agent can also add clients one by one from an Outlook or QuickBooks list, or add saved items. Nothing is created until you say yes.
+
+Ask your agent: "Take the clients in this spreadsheet and add each to Joist with name, email, phone and address. Show me the first five before you start."
+
+#### How do I move everything from Joist to Jobber or another app without retyping clients, items and old invoices?
+
+Partly. Joist exports totals by month only, with no line items. With Cotlet, your agent reads clients, items and invoices in Joist and adds them in Jobber, both signed in in your Cloud Browser. It works one record at a time, so a long history takes a while. Nothing is created until you say yes.
+
+Ask your agent: "Read my Joist clients and saved items and add them to Jobber. Show me the first five clients before you start."
+
+### Estimates and job notes
+
+#### Can ChatGPT or Claude write a full Joist estimate from my description of the job, so I only paste it in?
+
+Partly. Joist has its own AI Estimate that drafts from a description. With Cotlet, ChatGPT or Claude writes the estimate in your chat, using your saved Joist items and rates, and fills it in as a draft in your signed-in account. Nothing is sent until you say yes.
+
+Ask your agent: "Make a Joist estimate for the Whitfield kitchen: 120 sq ft of drywall repair at my saved rate, 7.25% tax, 25% deposit. Do not send it."
+
+As an API endpoint: Yes. Save the estimate step as an endpoint in Cotlet and call it from n8n, Make or a script with the job description as input.
+
+#### Can an AI turn my voice note or job photos into the line items of a Joist invoice?
+
+Partly. Joist's AI Invoice drafts from a description you give it. With Cotlet, ChatGPT or Claude turns your dictated note or job photos into line items and enters them in a draft invoice in your Joist account. Photos are not attached to the invoice. Nothing is sent until you say yes.
+
+Ask your agent: "Turn this note about today's job into line items and enter them as a draft Joist invoice for Mark Ruiz. Do not send it."
+
+#### Can AI compare the versions of an estimate I sent to a client when Joist does not keep history?
+
+Not on its own. Joist's help centre shows no version history for estimates. With Cotlet, your agent can compare the current estimate in your signed-in Joist account with an earlier copy you give it, such as an emailed PDF, and list every changed line. It cannot see versions Joist did not keep.
+
+Ask your agent: "Compare the current Joist estimate for the Henderson family with this earlier PDF and list every line that changed."
+
+#### How do I add a job or project name to Joist estimates and invoices and find them again later?
+
+Partly. Joist has no job name field. Its staff say users work around it with the document title or notes. With Cotlet, your agent adds the job name to the title or notes of each estimate and invoice in your account, so you can search for it later. Nothing changes until you say yes.
+
+Ask your agent: "Add the job name Oak Street Deck to the title of every Joist estimate and invoice for the Oak Ridge HOA. Show me the list first."
+
+#### Can AI find all estimates and invoices for one client or address in Joist, since search is weak?
+
+Yes. With Cotlet, your agent opens the Estimates, Invoices and Clients pages in your signed-in Joist account, collects every document for one client or address and gives you one list with number, date, total and status.
+
+Ask your agent: "Find every Joist estimate and invoice for the Henderson family or for 14 Oak Street and list them with number, date, total and status."
+
+As an API endpoint: Yes. Save the search as an endpoint in Cotlet that takes a client name or address and returns the documents as JSON, then call it from n8n, Make or a script.
+
+### Leads and follow-ups
+
+#### How do I connect Joist to GoHighLevel so a new lead becomes an estimate without retyping the customer?
+
+Yes. Joist has no Zapier app or API. With Cotlet, your agent reads new leads in GoHighLevel, adds each as a client in Joist and starts a draft estimate, both signed in in your Cloud Browser. Nothing is created until you say yes.
+
+Ask your agent: "Take today's new GoHighLevel leads, add each to Joist as a client and start a draft estimate with the job they asked about."
+
+As an API endpoint: Yes. Save the lead-to-client step as an endpoint in Cotlet and call it from n8n or Make whenever GoHighLevel gets a new lead.
+
+#### Can an AI answer my missed calls and turn them into Joist estimates or clients?
+
+Partly. Joist's AI Receptionist add-on answers missed calls and captures leads on its own. Cotlet does not answer calls. With Cotlet, your agent takes the leads you give it, adds each as a client in your Joist account and starts a draft estimate. Nothing is created until you say yes.
+
+Ask your agent: "Take these missed-call leads, add each to Joist as a client with phone and job, and start a draft estimate for each."
+
+As an API endpoint: Yes. Save the lead step as an endpoint in Cotlet and call it from n8n or Make whenever your phone tool logs a new lead.
+
+#### Can I connect Joist to my email or text tool so customers get automatic follow-ups after I send an estimate?
+
+Partly. Joist has no Zapier app for follow-up emails. With Cotlet, your agent lists the estimates you sent that have no answer, drafts a follow-up for each client and can send it from your signed-in Gmail. Cotlet does not send texts itself. Nothing is sent until you say yes.
+
+Ask your agent: "List Joist estimates sent more than 5 days ago with no answer and draft a short follow-up email for each client."
+
+As an API endpoint: Yes. Save the open-estimate list as an endpoint in Cotlet and call it every two days from n8n, Make or Zapier to send the follow-ups.
+
+#### How do I stop my customer's email from blocking my Joist estimate link, or make sure the email arrived?
+
+Partly. Joist shows whether a client viewed or signed an estimate, and its help centre has a guide for emails that do not arrive. With Cotlet, your agent lists the sent estimates still not viewed and drafts a message for each client, so you can send the link from your own email. Nothing is sent until you say yes.
+
+Ask your agent: "List Joist estimates sent in the last week that the client has not viewed and draft a short message with the link for each."
+
+### Getting paid
+
+#### Can an AI agent chase my unpaid Joist invoices and message the customer for me?
+
+Yes. Joist can send auto-reminders on its own. With Cotlet, your agent lists the overdue invoices in your signed-in Joist account with the balance left, oldest first, and drafts a reminder for each client, including one client with many invoices. Nothing is sent until you say yes.
+
+Ask your agent: "List overdue Joist invoices with the balance left, oldest first, grouped by client, and draft one reminder per client. Send nothing yet."
+
+As an API endpoint: Yes. Save the overdue list as an endpoint in Cotlet and call it every Monday from n8n, Make or Zapier to get it by email or Slack.
+
+#### How do I set up deposits, payment schedules or recurring invoices in Joist for repeat customers?
+
+Partly. Joist has deposits and payment schedules on estimates and invoices on its own, and its help centre shows no recurring invoice. With Cotlet, your agent sets the deposit or schedule on each document, and on a date you give it, copies last month's invoice for a repeat customer as a draft. Nothing is sent until you say yes.
+
+Ask your agent: "Copy last month's Joist invoice for Oak Ridge HOA as a new draft with today's date. Do not send it."
+
+As an API endpoint: Yes. Save the copy step as an endpoint in Cotlet and call it on the first of each month from n8n, Make or Zapier.
+
+#### How do I stop PayPal fee surprises in Joist and get past the card limit my clients hit?
+
+Not on its own. Fees and card limits come from PayPal and Stripe, and Cotlet cannot change your payment settings. With Cotlet, your agent reads this year's payments in your signed-in Joist account and lists each with its method, so you see which invoices came through which route.
+
+Ask your agent: "List this year's payments on my Joist invoices with invoice number, client, amount and payment method, grouped by method."
+
+### Calendar and plan
+
+#### Can I show my Joist jobs on Google Calendar or sync them to my crew's phones?
+
+Partly. Joist has job scheduling on its Run plan, and its help centre shows no Google Calendar sync. With Cotlet, your agent reads your scheduled jobs and invoice due dates in Joist and adds them as events to your Google Calendar, signed in in the same Cloud Browser. Nothing is added until you say yes.
+
+Ask your agent: "Add my Joist jobs and invoice due dates for the next month to my Google Calendar, one event each with client name."
+
+As an API endpoint: Yes. Save the schedule read as an endpoint in Cotlet and call it daily from n8n or Make to update Google Calendar.
+
+#### How do I cancel or downgrade my Joist plan after the price increase, and what do I lose?
+
+Not on its own. Plans and cancelling are set in Joist's own plan settings, and Cotlet does not change your subscription. Before you downgrade, your agent can save your estimates, invoices, clients and items to files you keep, so you can see what you would lose.
+
+Ask your agent: "Save all my Joist clients, saved items, estimates and invoices to separate CSV files before I downgrade my plan."
+
 ## Run it yourself
 
 A **Joist API** and a **Joist MCP server** you run on your own computer, in Python, on the session of your own Google Chrome. All 20 Joist tools we run in production at [Cotlet](https://cotlet.dev/integrations/joist-api-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=joist&utm_content=intro): clients, saved items and tax rates, estimates, invoices from estimates, estimate and invoice email, recorded payments, the monthly CSV export and the Reports page.
